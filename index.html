@@ -591,7 +591,7 @@
 
       <!-- SQL -->
       <div class="table-card file-card">
-        <div class="table-card-head">SQL <span class="badge">2 evidencias</span></div>
+        <div class="table-card-head">SQL <span class="badge">3 evidencias</span></div>
         <div class="table-card-body">
 
           <details class="ev">
@@ -660,6 +660,39 @@ WHERE  pe.id_pedido &lt;= 10;</pre></div>
             </div>
           </details>
 
+<details class="ev">
+            <summary>Taller integrador MercaAndes: concurrencia, índices y SQL avanzado
+              <span class="desc">Oracle · bloqueos, planes de ejecución y funciones de ventana · trabajo en pareja</span>
+            </summary>
+            <div class="ev-body">
+              <div class="ev-block"><h4>Contexto</h4>
+                <p>Taller integrador de Bases de Datos 2 sobre MercaAndes, un marketplace con inventario, pedidos y pagos. Lo hicimos Felipe López y Erik Bautista. Tiene tres partes (concurrencia, índices y SQL avanzado) y un informe final que diagnostica un código de producción con 200 confirmaciones por minuto.</p></div>
+              <div class="ev-block"><h4>Objetivo</h4>
+                <p>Reproducir fallos de concurrencia en Oracle, medir el efecto de los índices con planes de ejecución y escribir consultas con funciones de ventana, CTE recursivas y MERGE.</p></div>
+              <div class="ev-block"><h4>Aspectos relevantes de la solución</h4>
+                <ul>
+                  <li>Concurrencia: dos sesiones vendieron 3 y 4 unidades de un stock de 10 y quedaron 6 en lugar de 3, sin ningún error. Se corrigió con <code>SELECT ... FOR UPDATE</code> y un <code>UPDATE</code> relativo (<code>disponible = disponible - n</code>). También se probó la defensa optimista con una columna de versión, y <code>SKIP LOCKED</code> contra <code>NOWAIT</code> (<code>ORA-00054</code>) para colas de trabajo.</li>
+                  <li>Interbloqueos y claves foráneas: una FK sin índice hace que Oracle bloquee la tabla hija al borrar un padre. Se revisó qué otras FK del esquema estaban sin índice y cuáles eran un problema real. La regla de diseño que evita el interbloqueo es bloquear siempre las filas en el mismo orden.</li>
+                  <li>Índices: comparación de planes con <code>EXPLAIN PLAN</code> y Autotrace, índice compuesto con la igualdad primero, índice funcional sobre <code>UPPER(nombre)</code>, clustering factor y un índice que cubre la consulta (covering index).</li>
+                  <li>SQL avanzado: <code>RANK</code>, <code>DENSE_RANK</code> y <code>ROW_NUMBER</code>, <code>ROWS</code> contra <code>RANGE</code>, CTE recursiva contra <code>CONNECT BY</code>, <code>MERGE</code>, <code>PIVOT</code> con <code>LISTAGG</code> y <code>FETCH FIRST ... WITH TIES</code>.</li>
+                  <li>Informe final: cuatro problemas en el código (lectura sin bloqueo, tres transacciones separadas, <code>UPDATE</code> con valores fijos y 8 viajes a la base de datos por un pedido de dos líneas) y una recomendación de proceso.</li>
+                </ul></div>
+              <div class="ev-block"><h4>Resultados</h4>
+                <p>Con Autotrace, el índice bajó los <code>consistent gets</code> de 90 a 6, aunque el costo del <code>EXPLAIN PLAN</code> siguió en 309. El índice funcional redujo el costo de 13 a 2. Con un índice que cubre la consulta, el costo bajó de 309 a 88. Insertar 50.000 filas tardó 1,888 s con tres índices y 0,435 s sin ellos. En el reto final, el plan con el índice nuevo siguió con <code>TABLE ACCESS FULL</code> y el costo subió de 770 a 1023.</p></div>
+              <div class="ev-block"><h4>Lo aprendido</h4>
+                <p>El costo del <code>EXPLAIN PLAN</code> es una estimación, y lo que prueba que un índice se usó son los bloques leídos en la ejecución real. Un <code>FOR UPDATE</code> da seguridad a cambio de concurrencia, porque las sesiones hacen fila sobre la misma tupla. Y cada índice se paga en cada <code>INSERT</code>, así que conviene crear solo los que respaldan consultas reales.</p></div>
+              <div class="ev-block"><h4>Fragmento clave</h4>
+<pre class="snippet">-- Filtro por rango sobre la columna sin transformar,
+-- para que el indice se pueda usar
+CREATE INDEX ix_pedido_fecha_estado_reto ON pedido (fecha_pedido, estado);
+
+... WHERE p.fecha_pedido &gt;= DATE '2026-03-01'
+    AND p.fecha_pedido &lt;  DATE '2026-04-01'
+    AND p.estado &lt;&gt; 'ANULADO'</pre></div>
+              <div class="ev-links"><a href="https://github.com/ShadowStriker159/ShadowStriker159.github.io/blob/main/LopezFelipe-BautistaErik__1_.sql" target="_blank" rel="noopener">Ver código en GitHub ↗</a><a href="LopezFelipe-BautistaErik__1_.sql" download>Descargar .sql</a><a href="https://github.com/ShadowStriker159/ShadowStriker159.github.io/blob/main/LopezFelipe-BautistaErik__1_.pdf" target="_blank" rel="noopener">Ver informe PDF ↗</a><a href="LopezFelipe-BautistaErik__1_.pdf" download>Descargar .pdf</a></div>
+            </div>
+          </details>
+
         </div>
       </div>
 
@@ -710,7 +743,7 @@ EXCEPTION
 
       <!-- NoSQL -->
       <div class="table-card file-card">
-        <div class="table-card-head">NoSQL <span class="badge">2 evidencias</span></div>
+        <div class="table-card-head">NoSQL <span class="badge">3 evidencias</span></div>
         <div class="table-card-body">
 
           <details class="ev">
