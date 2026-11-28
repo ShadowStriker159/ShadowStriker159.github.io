@@ -624,7 +624,9 @@ SELECT /*+ USE_MERGE(pe pr) */ ...   -- Sort Merge Join
 FROM   pedidos pe
 JOIN   productos pr ON pe.id_producto = pr.id_producto
 WHERE  pe.id_pedido &lt;= 10;</pre></div>
-              <div class="ev-links"><a href="https://github.com/ShadowStriker159/ShadowStriker159.github.io/blob/main/laboratorio_metodos_join.sql" target="_blank" rel="noopener">Ver código en GitHub ↗</a><a href="laboratorio_metodos_join.sql" download>Descargar .sql</a></div>
+              <div class="ev-block"><h4>Presentación</h4>
+                <p>Presentación de cinco diapositivas que acompaña el laboratorio hecho en SQL Developer. Tiene una ficha por método con una analogía (buscar en un directorio, separar cartas en casilleros, comparar dos filas ordenadas), cuándo lo prefiere el optimizador, cómo funciona y su hint: <code>USE_NL</code>, <code>USE_HASH</code> y <code>USE_MERGE</code>.</p></div>
+              <div class="ev-links"><a href="https://github.com/ShadowStriker159/ShadowStriker159.github.io/blob/main/laboratorio_metodos_join.sql" target="_blank" rel="noopener">Ver código en GitHub ↗</a><a href="laboratorio_metodos_join.sql" download>Descargar .sql</a><a href="https://github.com/ShadowStriker159/ShadowStriker159.github.io/blob/main/Metodos_de_Join_Oracle.pptx" target="_blank" rel="noopener">Ver presentación ↗</a><a href="Metodos_de_Join_Oracle.pptx" download>Descargar .pptx</a></div>
             </div>
           </details>
 
@@ -656,7 +658,9 @@ WHERE  pe.id_pedido &lt;= 10;</pre></div>
 -- NOT EXISTS: ignora los NULL de la subconsulta
 ... WHERE NOT EXISTS (SELECT 1 FROM lab_notin_emp e
                       WHERE  e.id_depto = d.id_depto);</pre></div>
-              <div class="ev-links"><a href="https://github.com/ShadowStriker159/ShadowStriker159.github.io/blob/main/lab_optimizacion_indices_oracle.sql" target="_blank" rel="noopener">Ver código en GitHub ↗</a><a href="lab_optimizacion_indices_oracle.sql" download>Descargar .sql</a></div>
+              <div class="ev-block"><h4>Presentación</h4>
+                <p>Presentación de siete diapositivas sobre el capítulo 9.4, Join Optimizations. Explica tres mecanismos que reducen el trabajo de un join sin cambiar su resultado: los Bloom Filters (no dan falsos negativos, pueden dar falsos positivos y en el plan aparecen como <code>JOIN FILTER CREATE</code> y <code>JOIN FILTER USE</code>), los Partition-Wise Joins, completos y parciales, y los In-Memory Join Groups con <code>CREATE JOIN GROUP</code>. El optimizador decide cuándo usarlos, y se puede influir con hints como <code>PX_JOIN_FILTER</code>, con el diseño del particionado o con Database In-Memory.</p></div>
+              <div class="ev-links"><a href="https://github.com/ShadowStriker159/ShadowStriker159.github.io/blob/main/lab_optimizacion_indices_oracle.sql" target="_blank" rel="noopener">Ver código en GitHub ↗</a><a href="lab_optimizacion_indices_oracle.sql" download>Descargar .sql</a><a href="https://github.com/ShadowStriker159/ShadowStriker159.github.io/blob/main/join_optimizations__1_.pptx" target="_blank" rel="noopener">Ver presentación ↗</a><a href="join_optimizations__1_.pptx" download>Descargar .pptx</a></div>
             </div>
           </details>
 
